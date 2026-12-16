@@ -11,15 +11,23 @@ This branch (`edf-2025.2`) ports the layer from PetaLinux 2024.2 to AMD EDF 25.1
 
 ## 1. Get and modify the hardware project
 
-Clone the Enclustra reference design and add your own RTL or IP to it:
+The hardware is the Enclustra Mars XU3/ST3 reference design with the `myaccip` accelerator added. Use its `serena-myaccip` branch; tag `serena-vivado-2025.2` is the Vivado 2025.2 state this layer was validated against:
 
 ```bash
-git clone https://github.com/enclustra/Mars_XU3_ST3_Reference_Design
-cd Mars_XU3_ST3_Reference_Design
-# Edit src/*.vhd, Vivado/ip_repo/*, or the block design under Vivado/.../Mars_XU3_ST3.srcs
+git clone <Mars_XU3_ST3_Reference_Design repository> Mars_XU3_ST3_Reference_Design
+git -C Mars_XU3_ST3_Reference_Design checkout serena-vivado-2025.2
 ```
 
-The exporter expects the custom `cern.ch:user:myaccip:2.0` IP in the block design, so use a checkout that contains it (the stock Enclustra project does not).
+| Path in the hardware repository | Content |
+|---|---|
+| `Vivado/MA-XU3-2CG-1E-D10/Mars_XU3_ST3.xpr` | Vivado project |
+| `Vivado/MA-XU3-2CG-1E-D10/Mars_XU3_ST3.srcs/sources_1/bd/Mars_XU3/` | Block design with `myaccip_0` (`cern.ch:user:myaccip:2.0`) |
+| `Vivado/ip_repo/myaccip_2_0/` | Accelerator IP: AXI-Lite registers plus the ML model RTL in `src/` |
+| `Vivado/ip_repo/myaccip_1_0/` | Register-only version of the IP |
+| `src/models/`, `src/rtl_more_verilog/` | Source RTL copied into `myaccip_2_0/src/` |
+| `src/Mars_XU3_ST3.vhd` | Top level |
+
+To change the accelerator, edit the RTL, copy it into `Vivado/ip_repo/myaccip_2_0/src/`, and re-package the IP in Vivado. The exporter checks that the block design still contains the `myaccip` 2.0 cell. Commit the project changes Vivado makes (`.xpr`, `.bd`, `.xci`) together with the RTL.
 
 ## 2. Export the XSA
 
