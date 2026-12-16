@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: MIT */
+/*
+ * Adapted from Enclustra meta-enclustra-amd tag 2024.2_XU3_ST3.
+ * GEM3 wiring is from zynqmp_enclustra_mars_xu3.dtsi.
+ * SD1 level shifting is from zynqmp/enclustra_mars_st3.dtsi.
+ * Both are also present in the saved device tree of this board.
+ */
+&gem3 {
+	/delete-property/ local-mac-address;
+	status = "okay";
+	phy-mode = "rgmii-id";
+	phy-handle = <&mars_xu3_phy>;
+
+	mdio {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		mars_xu3_phy: ethernet-phy@3 {
+			reg = <3>;
+			txc-skew-ps = <1800>;
+			txen-skew-ps = <420>;
+			txd0-skew-ps = <420>;
+			txd1-skew-ps = <420>;
+			txd2-skew-ps = <420>;
+			txd3-skew-ps = <420>;
+			rxc-skew-ps = <900>;
+			rxdv-skew-ps = <420>;
+			rxd0-skew-ps = <420>;
+			rxd1-skew-ps = <420>;
+			rxd2-skew-ps = <420>;
+			rxd3-skew-ps = <420>;
+		};
+	};
+};
+
+&sdhci1 {
+	no-1-8-v;
+	wp-inverted;
+	xlnx,mio_bank = <1>;
+	max-frequency = <26000000>;
+};

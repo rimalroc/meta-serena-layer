@@ -10,7 +10,4 @@ SRC_URI = "file://uio_myaccip_noirq.c \
 
 S = "${WORKDIR}"
 
-# Ensure the module loads on boot (optional but usually desired)
-KERNEL_MODULE_AUTOLOAD:${PN} = "uio_myaccip_noirq"
-
-# If you prefer manual load, omit the line above.
+KERNEL_MODULE_AUTOLOAD += "uio_myaccip_noirq"

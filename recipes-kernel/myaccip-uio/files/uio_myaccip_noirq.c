@@ -3,6 +3,7 @@
 #include <linux/platform_device.h>
 #include <linux/of.h>
 #include <linux/ioport.h>
+#include <linux/slab.h>
 #include <linux/uio_driver.h>
 
 struct myaccip_uio {
@@ -37,11 +38,10 @@ static int myaccip_uio_probe(struct platform_device *pdev)
     return uio_register_device(&pdev->dev, &priv->info);
 }
 
-static int myaccip_uio_remove(struct platform_device *pdev)
+static void myaccip_uio_remove(struct platform_device *pdev)
 {
     struct myaccip_uio *priv = platform_get_drvdata(pdev);
     uio_unregister_device(&priv->info);
-    return 0;
 }
 
 static const struct of_device_id myaccip_uio_of_match[] = {

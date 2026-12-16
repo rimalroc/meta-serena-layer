@@ -1,5 +1,7 @@
 This README file contains information on the contents of the meta-serena-layer layer.
 
+[Vivado 2025.2 and EDF 25.11 for Mars XU3/ST3](README.edf.md)
+
 
 Table of Contents
 =================
